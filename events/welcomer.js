@@ -5,9 +5,9 @@ client.on("guildMemberAdd", async (member, message, client) => {
   user = member.user;
 
   const teszt = member.guild.channels.cache.find(
-    (channel) => channel.id === "766950759697874996"
+    (channel) => channel.id === "1011749225073234010"
   );
   teszt.send({ content: ` + ${user}` });
 
-  member.roles.add("831470459639300126");
+  member.roles.add("1006583141504405565");
 });

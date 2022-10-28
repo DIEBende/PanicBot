@@ -5,7 +5,7 @@ client.on("guildMemberRemove", async (member, message, client) => {
   user = member.user;
 
   const teszt = member.guild.channels.cache.find(
-    (channel) => channel.id === "766950759697874996"
+    (channel) => channel.id === "1011749225073234010"
   );
 
   teszt.send({ content: ` - ${user}` });
