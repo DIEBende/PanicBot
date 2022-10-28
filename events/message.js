@@ -36,8 +36,6 @@ client.on("messageCreate", async (message) => {
       setTimeout(() => {
         Timeout.delete(`${command.name}${message.author.id}`);
       }, command.timeout);
-    } else {
-      command.run(client, message, args);
     }
   }
 });
