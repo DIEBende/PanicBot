@@ -1,0 +1,15 @@
+{
+    "token": "MTAwMDE0NzEzMDYwNzk5MzAzMw.GlZFQs.BOjMGcB4UuaeEIqbGdsovAVk_sSl-TMXf3Giw8",
+    "mongo_url": "mongodb+srv://test:test@bajekekbot.lkdkr.mongodb.net/PanicBot",
+    "prefix": "*",
+    "ownerID": [
+      "687401979903082587", Bende ID
+      "690107238185959424"  Boldi ID
+    ],
+    "staffrID": [
+      "996756234709520436", Helper
+      "996756043352772709", Modi
+      "996754806989393992"  Admin
+      "996521580245037056"  *
+    ]
+}

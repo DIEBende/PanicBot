@@ -1,0 +1,85 @@
+const ms = require("ms");
+const muteModel = require("../../models/mute");
+const Discord = require("discord.js");
+
+module.exports = {
+  name: "unmute",
+  description: "Tag némításának feloldása.",
+  usage: "<@tag>",
+  timeout: 10,
+  run: async (client, message, args) => {
+    message.delete();
+    const mentionedMember =
+      message.mentions.members.first() ||
+      message.guild.members.cache.get(args[0]);
+
+    let muteRole = message.guild.roles.cache.find((r) => r.name == "Némítva");
+
+    if (
+      !message.member.roles.cache.some(
+        (r) =>
+          r.id === `👀・Helper` ||
+          r.name === `⚔・Moderátor` ||
+          r.name === `🛠・Admin` ||
+          r.name === `*`
+      ) ||
+      r.name === `👑・ Tulaj`
+    ) {
+      return message.channel.send("Nincs jogod a parancs használatához!");
+    } else if (
+      !message.guild.me.permissions.has(["MANAGE_ROLES", "MANAGE_CHANNELS"])
+    ) {
+      return message.channel.send("Nincs jogom rangokat kezelni!");
+    } else if (!mentionedMember) {
+      return message.channel.send(`Meg kell említened egy tagot!`);
+    }
+
+    if (!muteRole) {
+      return message.channel.send(
+        "Ennek a szervernek nincsen `Némítva` rangja, ami akkor lesz generálva, ha valaki le lesz némítva! <a:no:833364293416255518>"
+      );
+    }
+
+    const muteDoc = await muteModel.findOne({
+      guildID: message.guild.id,
+      memberID: mentionedMember.id,
+    });
+
+    if (!muteDoc) {
+      return message.channel.send("Ez a tag nincs lenémítva.");
+    }
+
+    await mentionedMember.roles
+      .remove(muteRole.id)
+      .catch((err) => console.log(err));
+
+    for (const role of muteDoc.memberRoles) {
+      await mentionedMember.roles.add(role).catch((err) => console.log(err));
+    }
+
+    await muteDoc.deleteOne();
+
+    const muteda = new Discord.EmbedBuilder()
+      .setTitle("A némításod fel lett oldva")
+      .setColor("Green")
+      .addField("Szerver", `${message.guild}`)
+      .addField("Feloldott", `${message.member}`)
+      .setFooter({
+        text: client.user.username,
+        iconURL: client.user.displayAvatarURL(),
+      })
+      .setTimestamp();
+
+    mentionedMember.send({ embeds: [muteda] });
+
+    const log = new Discord.EmbedBuilder()
+      .setTitle("Némítás Feloldás")
+      .setColor("Green")
+      .setTimestamp()
+      .addField("Feloldott", `${mentionedMember}`)
+      .addField("Feloldotta", `${message.member}`)
+      .setThumbnail(
+        mentionedMember.user.displayAvatarURL({ dynamic: true, size: 512 })
+      );
+  },
+};
