@@ -13,7 +13,7 @@ client.on("ready", () => {
   console.log("          ");
 
   setInterval(() => {
-    client.user.setActivity(`testing | ${prefix}help`, {
+    client.user.setActivity(`play.panicnetwork.hu | ${prefix}help`, {
       type: ActivityType.Playing,
     });
   }, 1000);
