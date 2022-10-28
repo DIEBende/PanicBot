@@ -10,7 +10,7 @@ const { ownerID } = require("../../config.json");
 
 module.exports = {
   name: "botinfo",
-  timeout: 10,
+  timeout: 30 * 1000,
   description: "Információk a bot futtatási környezetről",
   run: async (client, message, args) => {
     if (!ownerID.includes(message.author.id)) {
