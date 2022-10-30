@@ -8,7 +8,10 @@ module.exports = {
   description: "Beállítja, hogy hova küldje az logokat.",
   run: async (client, message, args) => {
     if (args[0] === "set") {
-      if (!message.member.permissions.has("ADMINISTRATOR")) return;
+      if (
+        !message.member.permissions.has(PermissionsBitField.Flags.Administrator)
+      )
+        return;
 
       const channel = message.mentions.channels.first() || message.channel;
 
@@ -35,7 +38,10 @@ module.exports = {
     }
 
     if (args[0] === "remove") {
-      if (!message.member.permissions.has("ADMINISTRATOR")) return;
+      if (
+        !message.member.permissions.has(PermissionsBitField.Flags.Administrator)
+      )
+        return;
 
       const channel = message.mentions.channels.first() || message.channel;
 

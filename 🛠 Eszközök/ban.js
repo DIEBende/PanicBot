@@ -12,12 +12,16 @@ module.exports = {
       .fetch(userID)
       .catch(() => null);
 
-    if (!message.member.permissions.has("BAN_MEMBERS")) {
+    if (!message.member.permissions.has(PermissionsBitField.Flags.BanMembers)) {
       return message.channel.send({
         content:
           "**Nincs jogod a parancs használatához!** <a:no:833364293416255518>",
       });
-    } else if (!message.guild.me.permissions.has("BAN_MEMBERS")) {
+    } else if (
+      !message.guild.members.guild.members.me.permissions.has(
+        PermissionsBitField.Flags.BanMembers
+      )
+    ) {
       return message.channel.send({
         content: "**Nincs jogom tagokat kitiltani!** <a:no:833364293416255518>",
       });

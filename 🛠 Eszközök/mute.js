@@ -30,7 +30,10 @@ module.exports = {
     ) {
       return message.channel.send("Nincs jogod a parancs használatához!");
     } else if (
-      !message.guild.me.permissions.has(["MANAGE_ROLES", "MANAGE_CHANNELS"])
+      !message.guild.members.me.permissions.has([
+        PermissionsBitField.Flags.ManageRoles,
+        PermissionsBitField.Flags.ManageChannels,
+      ])
     ) {
       return message.channel.send(
         "**Nincs jogom rangokat és csatornákat kezelni!** <a:no:833364293416255518>"

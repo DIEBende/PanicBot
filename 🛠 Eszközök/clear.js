@@ -9,14 +9,22 @@ module.exports = {
   description: "Kitöröl egy bizonyos mennyiségű üzenetet.",
   run: async (client, message, args) => {
     message.delete();
-    if (!message.member.permissions.has("MANAGE_MESSAGES"))
+    if (
+      !message.member.permissions.has(PermissionsBitField.Flags.ManageMessages)
+    ) {
       return message.channel.send(
         "A parancs használatához `Üzenetek Kezelése` jogra van szükséged!"
       );
-    if (!message.guild.me.permissions.has("MANAGE_MESSAGES"))
+    }
+    if (
+      !message.guild.members.me.permissions.has(
+        PermissionsBitField.Flags.ManageMessages
+      )
+    ) {
       return message.channel.send(
         "A parancs futtatásához `Üzenetek Kezelése` jogra van szükségem!"
       );
+    }
     if (!args[0]) {
       const embed = new Discord.EmbedBuilder()
         .setTitle("Hiányzó Adatok")

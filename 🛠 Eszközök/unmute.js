@@ -27,7 +27,10 @@ module.exports = {
     ) {
       return message.channel.send("Nincs jogod a parancs használatához!");
     } else if (
-      !message.guild.me.permissions.has(["MANAGE_ROLES", "MANAGE_CHANNELS"])
+      !message.guild.members.me.permissions.has([
+        PermissionsBitField.Flags.ManageRoles,
+        PermissionsBitField.Flags.ManageChannels,
+      ])
     ) {
       return message.channel.send("Nincs jogom rangokat kezelni!");
     } else if (!mentionedMember) {
