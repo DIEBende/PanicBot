@@ -20,7 +20,7 @@ module.exports = {
       .setTitle(
         `${message.author.username} a követkető tárgyat vagy tárgyakat venné meg:`
       )
-      .setDescription(args[0])
+      .setDescription(args.slice(0).join(" "))
       .setTimestamp()
       .setFooter({
         text: client.user.username,
