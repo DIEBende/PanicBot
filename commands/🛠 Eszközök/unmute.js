@@ -16,14 +16,17 @@ module.exports = {
     let muteRole = message.guild.roles.cache.find((r) => r.name == "Némítva");
 
     if (
-      !message.member.roles.cache.some(
-        (r) =>
-          r.id === `👀・Helper` ||
-          r.name === `⚔・Moderátor` ||
-          r.name === `🛠・Admin` ||
-          r.name === `*`
-      ) ||
-      r.name === `👑・ Tulaj`
+      !message.member.roles.cache.find((r) =>
+        [
+          "996756234709520436",
+          "996756043352772709",
+          "996754806989393992",
+          "996521580245037056",
+          "996754290234372146",
+          "829638804591738881",
+          "1036352472861638716",
+        ].includes(r.id)
+      )
     ) {
       return message.channel.send("Nincs jogod a parancs használatához!");
     } else if (
