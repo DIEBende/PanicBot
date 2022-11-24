@@ -35,7 +35,7 @@ const client = new Discord.Client({
 
 const Timeout = new Collection();
 
-const { ownerID, mongo_url, prefix } = require("./config.json");
+const { ownerID, mongo_url, prefix } = require("./config");
 
 // Clientek ---------------------------------------------------------------
 

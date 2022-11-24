@@ -5,7 +5,7 @@ const fs = require("fs");
 const mongoose = require("mongoose");
 const muteModel = require("../models/mute");
 const db = require("quick.db");
-const { ownerID, token, mongo_url, prefix } = require("../config.json");
+const { ownerID, token, mongo_url, prefix } = require("../config");
 
 client.on("ready", () => {
   console.log("          ");
@@ -86,4 +86,42 @@ client.on("ready", () => {
   });
 
   app.listen();
+  const ora = 17; //Az az ora ami alatt minden percben csinal valamit (jelenleg 5)
+
+  setInterval(() => {
+    if (
+      new Date().getHours() === 16 &&
+      new Date().getMinutes() === 59 &&
+      new Date().getSeconds() === 59
+    )
+      notifyer = [
+        "687401979903082587",
+        "853592633489227776",
+        "690107238185959424",
+      ];
+    if (new Date().getHours() === ora) {
+      if (new Date().getSeconds() === 0) {
+        /*console.log(
+                  `Az idő ${new Date().getHours()}:${new Date().getMinutes()}:${new Date().getSeconds()}` //ez a script kiirja a jelenlegi idot
+              );
+              console.log(notifyer);*/
+        notifyer.forEach((id) => {
+          client.users.cache
+            .find((usr) => usr.id == id)
+            .send({
+              content: "<@" + id + ">",
+              components: [
+                new Discord.ActionRowBuilder().setComponents(
+                  new Discord.ButtonBuilder()
+                    .setCustomId("lma")
+                    .setLabel("Emlékeztető kikapcsolása")
+                    .setEmoji("⛔")
+                    .setStyle(Discord.ButtonStyle.Danger)
+                ),
+              ],
+            });
+        });
+      }
+    }
+  }, 1000);
 });
