@@ -3,7 +3,7 @@ const { Discord, Collection } = require("discord.js");
 const fs = require("fs");
 const mongoose = require("mongoose");
 const db = require("quick.db");
-const { ownerID, token, mongo_url, prefix } = require("../config.json");
+const { ownerID, token, mongo_url, prefix } = require("../config.js");
 const Timeout = new Collection();
 const ms = require("ms");
 

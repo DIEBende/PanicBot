@@ -5,8 +5,8 @@ const m = require("moment-duration-format");
 let os = require("os");
 let cpuStat = require("cpu-stat");
 const ms = require("ms");
-const prefix = require("../../config.json").prefix;
-const { ownerID } = require("../../config.json");
+const prefix = require("../../config.js").prefix;
+const { ownerID } = require("../../config.js");
 
 module.exports = {
   name: "botinfo",

@@ -1,6 +1,6 @@
 const { EmbedBuilder } = require("discord.js");
 const { readdirSync } = require("fs");
-const prefix = require("../../config.json").prefix;
+const prefix = require("../../config.js").prefix;
 
 module.exports = {
   name: "help",

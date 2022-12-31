@@ -1,6 +1,6 @@
 const Discord = require("discord.js");
 const glob = require("glob");
-const { ownerID } = require("../../config.json");
+const { ownerID } = require("../../config.js");
 
 module.exports = {
   name: "reload",

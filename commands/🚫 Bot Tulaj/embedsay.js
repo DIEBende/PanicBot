@@ -1,5 +1,5 @@
 const { Client, Message, EmbedBuilder } = require("discord.js");
-const { ownerID } = require("../../config.json");
+const { ownerID } = require("../../config.js");
 
 module.exports = {
   name: "embedsay",

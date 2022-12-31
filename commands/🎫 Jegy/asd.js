@@ -1,13 +1,9 @@
 const { Client, Message, EmbedBuilder } = require("discord.js");
 const Discord = require("discord.js");
 let num = 0;
-const buzi = function () {
-  num += 1;
-  return num;
-};
 
 module.exports = {
-  name: "ticket",
+  name: "asd",
   timeout: 10,
   /**
    * @param {Client} client
@@ -20,7 +16,7 @@ module.exports = {
     );
     if (ch)
       return message.channel.send({ content: "Már van egy nyitott jegyed." });
-    console.log(buzi);
+    console.log(`asd${buzi}`);
     message.guild.channels
       .create({
         name: message.author.id,
@@ -43,12 +39,12 @@ module.exports = {
         ],
       })
       .then(async (channel) => {
-        console.log(buzi);
+        console.log(`asd${buzi}`);
         message.reply({
           content: `Megnyílt a jegyed, nyomj ide: <#${channel.id}>`,
         });
         channel.send({ content: `${message.author}, welcome to your ticket!` });
       });
-    console.log(buzi);
+    console.log(`asd${buzi}`);
   },
 };

@@ -1,7 +1,7 @@
 const ms = require("ms");
 const muteModel = require("../../models/mute");
 const Discord = require("discord.js");
-const { staffrID } = require("../../config.json");
+const { staffrID } = require("../../config.js");
 
 module.exports = {
   name: "mute",

@@ -1,6 +1,6 @@
 module.exports = {
   token:
-    "NzY2OTQ5ODg1NTYzMzcxNTMy.Gg1c4b.ZMsIRkhaBCM4J6j5LIqiFg9NmJp-7KecyjDZew",
+    "MTAwMDE0NzEzMDYwNzk5MzAzMw.GtlFK3.sPKDAOq27U8GvR-QePn0nrNziG8FpEXsZ6qOVg",
   mongo_url: "mongodb+srv://test:test@bajekekbot.lkdkr.mongodb.net/PanicBot",
   prefix: "*",
   ownerID: ["687401979903082587", "690107238185959424"],

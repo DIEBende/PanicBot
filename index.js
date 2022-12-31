@@ -35,7 +35,7 @@ const client = new Discord.Client({
 
 const Timeout = new Collection();
 
-const { ownerID, mongo_url, prefix } = require("./config");
+const { ownerID, token, mongo_url, prefix } = require("./config");
 
 // Clientek ---------------------------------------------------------------
 
@@ -117,7 +117,6 @@ client.on("messageCreate", async (message) => {
       await data.save().catch((err) => console.log(err));
     }
   );
-  console.log(`added "${message}"`);
 });
 
 client.login(process.env.BOT_TOKEN);

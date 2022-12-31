@@ -6,6 +6,7 @@ const mongoose = require("mongoose");
 const muteModel = require("../models/mute");
 const db = require("quick.db");
 const { ownerID, token, mongo_url, prefix } = require("../config");
+const { notifyer } = require("../config.js");
 
 client.on("ready", () => {
   console.log("          ");
@@ -86,6 +87,7 @@ client.on("ready", () => {
   });
 
   app.listen();
+
   const ora = 17; //Az az ora ami alatt minden percben csinal valamit (jelenleg 5)
 
   setInterval(() => {
